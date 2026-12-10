@@ -52,6 +52,7 @@ from .nfe.tools import (
     validar_chave_nfe,
 )
 from .nfse.tools import consultar_nfse
+from .odoo import _tools as odoo_tools
 from .shared.validators import normalizar_cnpj, validate_cnpj_qualquer
 from .simples.tools import consultar_simples_nacional
 from .sped.tools import analisar_sped, listar_registros_sped
@@ -1102,6 +1103,7 @@ ibge_tools.register(app)
 mei_tools.register(app)
 empresa_tools.register(app)
 importacao_tools.register(app)
+odoo_tools.register(app)
 
 
 def main() -> None:
