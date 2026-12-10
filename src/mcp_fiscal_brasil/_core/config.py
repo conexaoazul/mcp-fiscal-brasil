@@ -38,6 +38,17 @@ class Settings(BaseSettings):
     nfe_emitente_cnpj: str = ""
     nfe_ambiente: str = "producao"
 
+    # Integração Odoo (opt-in) para operar NFS-e emitidas pelo módulo
+    # blue_payment_asaas_nfse. Sem ODOO_URL as ferramentas odoo_nfse_* respondem
+    # que a integração não está configurada. Escrita (emitir/reenviar) exige
+    # ODOO_NFSE_ALLOW_WRITE=true E confirmar=true na chamada.
+    odoo_url: str = ""
+    odoo_db: str = ""
+    odoo_login: str = ""
+    odoo_api_key: str = ""
+    odoo_timeout: float = 60.0
+    odoo_nfse_allow_write: bool = False
+
     model_config = SettingsConfigDict(env_file=".env", env_file_encoding="utf-8")
 
     @field_validator("cpfcnpj_base_url")
